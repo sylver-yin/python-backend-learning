@@ -43,7 +43,7 @@ async def read_characters2():
     return ["Hornet", "Lace"]
 
 
-# === PREDIFINED VALUES ===
+# === PREDEFINED VALUES ===
 
 
 class ModelName(StrEnum):
