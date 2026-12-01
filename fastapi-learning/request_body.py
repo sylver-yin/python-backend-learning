@@ -24,12 +24,15 @@ async def create_item(item: Item):
     return item_dict
 
 
-# ===REQUEST BODY + PATH PARAMETER===
+# ===REQUEST BODY + PATH + QUERY PARAMETERS===
 
 
 @app.put("items/{item_id}")
-async def update_item(item_id: int, item: Item):
-    return {
+async def update_item(item_id: int, item: Item, q: str | None = None):
+    result = {
         "item_id": item_id,
         **item.model_dump(),
     }  # NOTE: In general, **kwargs works here just vice-versa to the **kwargs in function declaration, meaning, they unpacking the dict.
+    if q:
+        result.update({"q": q})
+    return result
