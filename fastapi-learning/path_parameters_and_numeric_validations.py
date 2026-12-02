@@ -23,3 +23,6 @@ async def read_items(
     if size:
         results.update({"size": size})
     return results
+
+
+# QUICK NOTE: Actually, Path, Query and others are not classes but functions that return instances of classes with that same name. It's made to avoid errors.
