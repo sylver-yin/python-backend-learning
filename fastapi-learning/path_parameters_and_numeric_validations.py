@@ -4,7 +4,7 @@ from fastapi import (
     FastAPI,
     Path,
     Query,
-)  # NOTE: Path, Query and some other classes are subclasses of a comon Param class so they share a lot of same parameters we can see.
+)  # NOTE: Path, Query and some other classes are subclasses of a common Param class so they share a lot of same parameters we can see.
 
 app = FastAPI()
 
