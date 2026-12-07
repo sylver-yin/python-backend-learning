@@ -27,9 +27,8 @@ async def update_items(
     q: str | None = None,
 ):
     item_dict = item.model_dump()
-    if item.tax is not None or item.tax > 0:
-        price_with_tax = item.price + item.tax
-        item_dict.update({"price_with_tax": price_with_tax})
+    price_with_tax = item.price + item.tax
+    item_dict.update({"price_with_tax": price_with_tax})
     results = {
         "item_id": item_id,
         "item": item_dict,
@@ -46,5 +45,5 @@ async def update_items(
 
 @app.put("/elements/{element_id}")
 async def update_element(element_id: int, item: Annotated[Item, Body(embed=True)]):
-    results = {"item_id": element_id, "item": item}
+    results = {"element_id": element_id, "item": item}
     return results
