@@ -54,5 +54,37 @@ class UserIn(BaseModel):
 
 
 @app.post("/users/")
-async def create_user(user: UserIn) -> UserIn:
+async def create_user_01(user: UserIn) -> UserIn:
     return user  # NOTE: I MUST NEVER DO THIS IN PRODUCTION!!!
+
+
+# ===ADD AN OUTPUT MODEL===
+
+
+class UserOut(BaseModel):
+    username: str
+    email: EmailStr
+    full_name: str | None = None
+
+
+@app.post("/users/", response_model=UserOut)
+async def create_user_02(user: UserIn) -> Any:
+    return user
+
+
+# ===RETURN TYPE AND DATA FILTERING===
+
+
+class BaseUser(BaseModel):
+    username: str
+    email: EmailStr
+    full_name: str | None = None
+
+
+class UserIn(BaseUser):
+    password: str
+
+
+@app.post("/users/")
+async def create_user_03(user: UserIn) -> BaseUser:
+    return user
