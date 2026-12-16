@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, Form
+from fastapi import FastAPI, Form, UploadFile
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -60,17 +60,55 @@ async def test_my_burger(
 
 
 class Person(BaseModel):
-    kind: Literal["person"]
+    contact_type: Literal["person"]
     name: str
 
 
 class Company(BaseModel):
-    kind: Literal["company"]
+    contact_type: Literal["company"]
     company_name: str
 
 
 @app.post("/contacts/")
-async def create_contact(
-    contact: Annotated[Person | Company | None, Form(discriminator="kind")] = None,
+async def add_contact(
+    contact: Annotated[
+        Person | Company | None, Form(discriminator="contact_type")
+    ] = None,
 ):
     return contact
+
+
+# ===COMBINING UNIONS OF FORM MODELS===
+
+
+class Email(BaseModel):
+    notification_type: Literal["email"]
+    email: str
+
+
+class Sms(BaseModel):
+    notification_type: Literal["sms"]
+    phone: str
+
+
+@app.post("/your-contacts/")
+async def create_contact(
+    contact: Annotated[Person | Company, Form(discriminator="contact_type")],
+    token: Annotated[str, Form()],
+    notification: Annotated[
+        Email | Sms | None, Form(discriminator="notification_type")
+    ] = None,
+):
+    return {"token": token, "contact": contact, "notification": notification}
+
+
+# ===FORM MODELS AND FILES===
+
+
+class Profile(BaseModel):
+    name: str
+
+
+@app.post("/user-profiles/")
+async def make_profile(profile: Annotated[Profile, Form()], avatar: UploadFile):
+    return {"profile": profile, "avatar": avatar}
