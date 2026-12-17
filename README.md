@@ -29,15 +29,35 @@ Here I collect my practice, my exercises and my progress to see and share my pat
 
 ## Repository structure
 
-### 📂 Current structure
-
+### 📂 Current structure (WHAT TO EXPECT)
 ```text
-├── pcc/                                                        # Python Crash Course exercises
-│   ├── chapter-01-getting-started                              # Chapter 1: "Hello World" and setting up IDE 
+├── fastapi-learning/
+│   ├── prerequisits-for-fast-api/
+│   │   ├── generic_types.py
+│   │   └── ....
+│   ├── body_fileds.py
+│   ├── project.toml
+│   ├── ....
+│   └── uv.lock
+├── pcc-part-one/                                               # Python Crash Course exercises
+│   ├── chapter-01-getting-started                              # Chapter 1: "Hello World" and setting up IDE
+│   │   └── hello_word.py 
 │   ├── chapter-02-variables-and-simple-data-types              # Chapter 2: Variables, strings and other simple data types
-│   └── chapter-xx-...                                          # Other chapters throughout my Syntax learning path
+│   └── chapter-xx-....                                         # Other chapters throughout my Syntax learning path
+├── pcc-part-two/
+│   ├── alien-invasion/
+│   │   ├── images/
+│   │   │   └── ship.bmp
+│   │   ├── alien_invasion.py
+│   │   ├── ....
+│   │   └── DESIGN_DOCUMENT.md
+│   ├── working-with-apis/
+│   │   ├── hn_article.py
+│   │   └── ....
 ├── .gitignore                                                  # Keeps the repository clean by ignoring system files and venv
-└── README.md                                                   # This file
+├── README.md                                                   # This file
+├── requirements.txt
+└── text_converter.py
 
 ```
 
