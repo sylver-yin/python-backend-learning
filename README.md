@@ -89,7 +89,7 @@ Here I collect my practice, my exercises and my progress to see and share my pat
 
 ### 🚀 Advanced backend & Infrastructure
 - [ ] Develop asynchronous endpoints using FastAPI
-- [ ] To try basic HTML for understanding how frontend works with backend
+-    └── [ ] To try basic HTML for understanding how frontend works with backend (Parallel)
 - [ ] Write raw SQL and design databases
 - [ ] Integrate SQLAlchemy 2.0 and set up database migrations with Alembic
 - [ ] Implement basic server response caching with Redis
