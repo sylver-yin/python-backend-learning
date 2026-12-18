@@ -88,10 +88,10 @@ Here I collect my practice, my exercises and my progress to see and share my pat
 > Note: Update: I decided not to touch the rest of pygame, unless I feel like it but it's gonna be either in my local repository or loaded to the github just as my practice. Nothing more. I don't really wanna do a lot of pygame for now, not untill I finish with my stack.
 
 ### 🚀 Advanced backend & Infrastructure
-- [ ] Design databases and write raw SQL
 - [ ] Develop asynchronous endpoints using FastAPI
+- [ ] To try basic HTML for understanding how frontend works with backend
+- [ ] Write raw SQL and design databases
 - [ ] Integrate SQLAlchemy 2.0 and set up database migrations with Alembic
-- [ ] Write unit and integration tests using Pytest
 - [ ] Implement basic server response caching with Redis
 - [ ] Containerize the application and databases using Docker
 
