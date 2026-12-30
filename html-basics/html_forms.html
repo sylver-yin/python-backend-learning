@@ -8,13 +8,39 @@
     <form action="" method="post">
         <label for="user_name">Enter your name:</label>
         <input type="text" placeholder="e.g. John Doe" maxlength="16" name="user_name" id="user_name"><br>
+
         <label>Enter your email:</label>
         <input type="email" disabled name="email" id="email"><br>
+
         <label>Enter your password:</label>
         <input type="password" minlength="8" name="password" id="password"><br>
+
         <label>Add your profile picture:</label>
         <input type="file" hidden name="pfp" id="pfp"><br>
-        <button>Sumbit</button>
+
+        <label title="It's gonna be used for your pfp">Pick your favourite colour:</label>
+        <input type="color"><br>
+
+        <label>Add your datebirth:</label>
+        <input type="date"><br>
+
+        <label>Add your websites (optional):</label>
+        <input type="url"><br>
+
+        State your gender<br>    
+        <label>Male</label>
+        <input type="radio" name="sex" id="sex">
+        <label>Female</label>
+        <input type="radio" name="sex" id="sex">
+        <label>Another</label>
+        <input type="radio" name="sex" id="sex"><br>
+
+
+        <label for="TOS_agree">I agree with TOS</label>
+        <input type="checkbox" name="TOS_agree" id="TOS_agree"><br>
+
+        <input type="button" value="Submit">
+        <input type="reset" value="Reset">
     </form>
 </body>
 </html>
